@@ -1,0 +1,79 @@
+\newpage
+\section{Methodology}
+In order to understand how much the language of the UK Parliament changed, we will use causal inference. Causal inference is widely used in political science and economics to assess and identify the effect of a phenomena over another phenomena. It is a set of techniques that allow researchers to infere conclusions from data and evidence. The intent of this section is convincing the reader that the technique applied to this study is among the most robust techniques available and the most suitable for this case.
+
+Potential Outcome Model is at the core of Causal Inference (\cite[Chapter 4]{cunninghamCausalInferenceMixtape2021}) and formalises the intuition behind making causal statements out of statistical inference. According to Potential Outcame Model in order to assess the effect of a phenomena we need the possible states of the world where this phenomena did not occur. The difference between the state of the world where the phenomena occured and the state of the world where this phenomena did not occur is the effect of the phenomena we are studiyng. This is true under two conditions. First we need a state of the world identycal to the state of the world where the phenomena occur. We thus need a counterfactual. True counterfactuals never exist because it is not possible to possible to observe the exact same phenomena in another ideal world. However we look for similar states of the world which we generally define good counterfactuals. These counterfactuals are as close as possible to the state of the world where the phenomena occur, but did not experience the phenomena. The second condition is randomisation. Under randomisation we are sure that unit of analysis are randomly assigned to control or treatment group.
+
+When we conduct a scientific study we tend to substitute randomisation with two specific conditions. The first one is Independence Assumption. Under this condition the treatment status does not depend on the potential outcome. We can rephrase this concept saying that the averge of the potential outcome is the same for the two groups (tratment and control). The second condition is SUTVA (Stable Unit Treatment Value Assumption). This condition states the there is no roandomisation in two situations: when treatment units receive different levels of treatment and when the treatment status of a unit affects the treatment status of other units. 
+
+The methodology exploited in this study is Difference in Difference (\cite[Chapter 9]{cunninghamCausalInferenceMixtape2021}). Difference in Difference is one of the techniques that belong to the realm of causal inference. It is specifically well suited for the setting of this study because it allows to measure the effect of an exogenous shock over time. In particular, it first estimates the difference between the control group and the treatment. Then it estimates the difference between the pre-shock period and the post-shock period.
+
+In this study, we have two chambers: House of Lords is the control group, while the House of Commons is the treated group. The exogenous shock, thus the treatment, is the introduction of the television broadcasting in the parliamentary speeches. The unit of analysis are the parliamentary interventions that each Member of Parliament expressed during parliamentary sessions.
+
+\subsection{Application of Potetial Outcome Model}
+For each unit $i$ we observe an outcome $Y$:
+
+\[
+Y_i = D_i Y_i^{1} + (1 - D_i) Y_i^{0}
+\]
+
+where $D=1$ for treated state of the world and $D=0$ for state of the world. Either $Y_i^{1}$ or $Y_i^{0}$ is not observable, depending on whether $i$ belongs to the treatment or control group.
+
+For each unit the causal treatment effect is:
+\[
+\delta_i = Y_i^{1} - Y_i^{0}
+\]
+
+Since we are interested in the causal treatment effect for the whole sample we compute:
+\[
+\delta = E[Y^{1} - Y^{0}]
+\]
+
+$\delta$ is the average treatment effect and it is the mean of the causal treatment effects. Since one of the two potential outcomes of each unit doesn't exist, we can only compute the Simple Difference in Outcomes:
+
+\[
+SDO = E[Y^{1} \mid D = 1] - E[Y^{0} \mid D = 0]
+    = [\bar{Y} \mid D = 1] - [\bar{Y} \mid D = 0]
+\]
+
+In our study each unit $i$ is a parliamentary intervention, and $Y$ is the linguistic complexity of that speech. 
+
+$D=1$ for interventions that where sent on television broadcasting. 
+
+Since we are interested in the causal treatment effect for the whole sample we compute:
+\[
+\delta = E[Y^{1} - Y^{0}]
+\]
+
+We can interpret $\delta$ as the average treatment effect, thus the change in linguistic complexity caused by the broadcasting. Since one of the two potential outcomes of each unit doesn't exist, 
+
+Either $Y_i^{1}$ or $Y_i^{1}$ is not observable: given a televised speech, we cannot observe how complex that speech might have been given that it was not televised. However, we may use a good counterfactual, i.e., a speech of the other chamber. Thus we can compute:
+
+\[
+SDO = E[Y^{1} \mid D = 1] - E[Y^{0} \mid D = 0]
+    = [\bar{Y} \mid D = 1] - [\bar{Y} \mid D = 0]
+\]
+
+The $SDO$ is the sum of three components:
+\[
+\begin{aligned}
+SDO &= \biggl\{E[Y^{1}] - E[Y^{0}]\biggr\}
+    + \biggl\{E[Y^{0} \mid D = 1] - E[Y^{0} \mid D = 0]\biggr\}
+    + \biggl\{(1-\pi)(ATT-ATU)\biggr\} \\
+    &= ATE + SB + HTB
+\end{aligned}
+\]
+
+Selection Bias is differences between the linguistic complexity of the two houses if they were never televised.
+
+The heterogeneous treatment effect bias is the different change to being televised between House of Commons and The House of Lords multiplied by the share of speeches in the House of Lords.
+
+\subsection{Role of Randomisation}
+In order to retrieve the $ATE$ we need (conditional) independence assumption: under this assumption both Selection Bias and Heterogenous Treatment Bias are equal to zero. Thus we will use it to retrive the $ATE$ of television broadcasting on linguistic complexity. We will also make sure to respect SUTVA, so that we can rule out the effects of non homogenous doses and the effects of spillovers.
+
+
+
+
+
+
+
