@@ -69,11 +69,46 @@ Selection Bias is differences between the linguistic complexity of the two house
 The heterogeneous treatment effect bias is the different change to being televised between House of Commons and The House of Lords multiplied by the share of speeches in the House of Lords.
 
 \subsection{Role of Randomisation}
-In order to retrieve the $ATE$ we need (conditional) independence assumption: under this assumption both Selection Bias and Heterogenous Treatment Bias are equal to zero. Thus we will use it to retrive the $ATE$ of television broadcasting on linguistic complexity. We will also make sure to respect SUTVA, so that we can rule out the effects of non homogenous doses and the effects of spillovers.
+In order to retrieve the $ATE$ we need (conditional) independence assumption: under this assumption both Selection Bias and Heterogenous Treatment Bias are equal to zero. Thus, we will use (conditional) independence assumption to retrive the $ATE$ of television broadcasting on linguistic complexity. We will also make sure to respect SUTVA, so that we can rule out the effects of non homogenous doses and the effects of spillovers.
 
+Under Independence Assumption the treatment status doen't depend on the potential outcome. If this is the case, we can safely assume that the treatment status is randomply assigned to units. Thus there is no reason to expect any difference between the average of the effects of the two groups:
+\[
+E[Y^{1} \mid D = 1, X] - E[Y^{1} \mid D = 0] = 0
+\]
+\[
+E[Y^{0} \mid D = 1, X] - E[Y^{0} \mid D = 0] = 0
+\]
 
+Since $HTB = (1-\pi)(ATT-ATU)$, and since we can compute $ATT$ and $ATU$ as follows:
+\[
+ATT = E[Y^{1} \mid D = 1] - E[Y^{0} \mid D = 1]
+\]
+\[
+ATU = E[Y^{1} \mid D = 0] - E[Y^{0} \mid D = 0]
+\]
 
+We rule out $HTB$. We also rule out th $SB$ since it is equal to:
+\[
+E[Y^{0} \mid D = 1] - E[Y^{0} \mid D = 0]
+\]
 
+\subsubsection{Conditional Independent Assumption}
+In most cases, the Independent Assumption is not sufficient. In fact, we can imagine plenty of situations in which randomisation occours only if we stratify the sample according to some variables (\cite[p 176, Chapter 5]{cunninghamCausalInferenceMixtape2021}). In our setting this is might occur at the party level. For instance some parties may address their speeches to less educated electorate. This would make the members of these parties more willing to exploit the new toll than other parties, and would incetivise them to reduce the linguistic complexity of their speeches. It may also happen that some parliamentary positions tend to have more complex speeches than others, for example members of cabinets (as highlighted by \textcite{spirlingDemocratizationLinguisticComplexity2016}), or that the television broadcasters tend to cover some parliamentary positions more than others, as observe by \textcite{vanwaardenTransnationalParliamentaryLearning2025} when he says that "MPs acknowledged that the crux of the problem was not broadcasting per se, but its editing."
 
+Under Conditional Independence Assumption we can safely state that the difference in average of the potential outcomes between treatment and control group are zeros \textbf{for each value of $X$}:
+\[
+E[Y^{1} \mid D = 1, X] - E[Y^{1} \mid D = 0, X] = 0
+\]
+\[
+E[Y^{0} \mid D = 1, X] - E[Y^{0} \mid D = 0, X] = 0
+\]
 
+\subsubsection{DAGs}
+How do we identify the variables we need to safely assume that the assignment of the treatment is conditionally independent from the potential outcomes? We need to use Directed Acyclic Graphs (\cite{pearlCausalityModelsReasoning2000}).
+
+DAGs are helpful tolls that make us understand which variables we need to include (or exclude) from our study. They clarify the causal relations between variables and suggest what to include in a study in order to reach randomisation. "A complete DAG will have all direct causal effects among the variables in the graph as well as all common causes of any pair of variables in the graph" (\cite[p 98, Chapter 3]{cunninghamCausalInferenceMixtape2021}). A DAG is a graph that represents causal connections among variables thtough arrows. A correctly specified DAG we can identify confounders, colliders and backdoor paths. Confounders are variables that prevent the data to have the correct level of randomisation. Since they have an effect on treatment and outcome at the same time, we need to idenitfy all confounder if we wish to identify the correct ATE (or SDO). Colliders are variables that are affected by the treatment and the outcome. Introducing this variables in our analysis woud bias it. Thus it is important to identify these variables in order to exclude them.
+
+3- through concepts such as the backdoor criterion and collider bias, a well-designed DAG can help you develop a credible research design for identifying the causal effects of some intervention.
+
+5- DAGs drive home the point that assumptions are necessary for any Directed Acyclic Graphs and all identification of causal effects.
 
