@@ -106,9 +106,71 @@ E[Y^{0} \mid D = 1, X] - E[Y^{0} \mid D = 0, X] = 0
 \subsubsection{DAGs}
 How do we identify the variables we need to safely assume that the assignment of the treatment is conditionally independent from the potential outcomes? We need to use Directed Acyclic Graphs (\cite{pearlCausalityModelsReasoning2000}).
 
-DAGs are helpful tolls that make us understand which variables we need to include (or exclude) from our study. They clarify the causal relations between variables and suggest what to include in a study in order to reach randomisation. "A complete DAG will have all direct causal effects among the variables in the graph as well as all common causes of any pair of variables in the graph" (\cite[p 98, Chapter 3]{cunninghamCausalInferenceMixtape2021}). A DAG is a graph that represents causal connections among variables thtough arrows. A correctly specified DAG we can identify confounders, colliders and backdoor paths. Confounders are variables that prevent the data to have the correct level of randomisation. Since they have an effect on treatment and outcome at the same time, we need to idenitfy all confounder if we wish to identify the correct ATE (or SDO). Colliders are variables that are affected by the treatment and the outcome. Introducing this variables in our analysis woud bias it. Thus it is important to identify these variables in order to exclude them.
+DAGs are helpful tolls that make us understand which variables we need to include (or exclude) from our study. They clarify the causal relations between variables and suggest what to include in a study in order to reach randomisation. "A complete DAG will have all direct causal effects among the variables in the graph as well as all common causes of any pair of variables in the graph" (\cite[p 98, Chapter 3]{cunninghamCausalInferenceMixtape2021}). A DAG is a graph that represents causal connections among variables thtough arrows. A correctly specified DAG we can identify confounders, colliders and backdoor paths. Confounders are variables that prevent the data from having the correct level of randomisation. Since they have an effect on treatment and outcome at the same time, we need to idenitfy all confounder if we wish to identify the correct ATE (or better, the SDO). Colliders are variables that are affected by the treatment and the outcome. Introducing this variables in our analysis woud bias it. Thus it is important to identify these variables in order to exclude them.
 
-3- through concepts such as the backdoor criterion and collider bias, a well-designed DAG can help you develop a credible research design for identifying the causal effects of some intervention.
+\textbf{5- assumptions}
 
-5- DAGs drive home the point that assumptions are necessary for any Directed Acyclic Graphs and all identification of causal effects.
+Our research design is the following:
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{images/DAG.jpg}
+    \caption{Directed acyclic graph}
+    \label{fig:dag}
+    Add figure notes here.
+\end{figure}
 
+Since we would like to study the effect of accountability on linguist complexity, our focus lies on the black arrow that goes from accountability to linguistic complexity. We expect that a change in accountability would produce a change in linguistc complexity, \textit{ceteris paribus}.
+This path is not direct and it is mediated by several other variables. Two paths are of particular interest: the first one intercepts the variable television, the second one intercepts the veriable electoral incentives.
+
+We expect accountability to induce a change in linguistic complexity through the introduction of television broadcasting. However, accountability also affects linguistc complexity through electoral incentives. In fact, we expect that members of the House of Commons would be subject to a stricter control from the electorate compared to members of the House of Lords, because they were elected and represent the "will" of the people. Since our interest is understandig the effect of the the television broadcasting, the variable television is our treatment, and the arrow from television to linguistc complexity is the causal effect we are intereste into. Our analysis would be biased in case we did not consider the effect of these electoral incentives: since control from the electorate is higher for speeches from elected members, we expect members of the House of Commons to reduce linguistic complexity more than members of the House of Lords (\textbf{this what ash and de gennaro prove in the american congress, for instance}). If this is the case, then our potential outcomes are not randomly assigned to the treatment, but depend on it. In order to respect the Conditional Independence Assumption, and thus have randomised data, we need to condition for the electoral incentives variable.
+
+\subsubsection{Backdoor paths}
+
+Let \(T\) denote Television, \(Y\) Linguistic Complexity,
+\(X\) Topic, \(A\) Accountability, \(E\) Electoral Incentives,
+and \(S\) Seniority. Let
+\[
+\mathcal{Z}
+=
+\{\text{Opposition},\text{Cabinet},\text{Gender},\text{Party}\}.
+\]
+
+The following backdoor paths are open in the absence of conditioning.
+For each \(Z \in \mathcal{Z}\), there are three paths:
+\[
+\begin{aligned}
+T &\leftarrow Z \rightarrow Y,\\
+T &\leftarrow Z \rightarrow X \rightarrow Y,\\
+T &\leftarrow Z \rightarrow X \rightarrow A \rightarrow E \rightarrow Y.
+\end{aligned}
+\]
+These represent twelve paths in total.
+
+There is also one path through Seniority:
+\[
+T \leftarrow S \rightarrow Y,
+\]
+and one through Accountability and Electoral Incentives:
+\[
+T \leftarrow A \rightarrow E \rightarrow Y.
+\]
+
+Finally, for each \(Z \in \mathcal{Z}\), there is a path:
+\[
+T \leftarrow A \leftarrow X \leftarrow Z \rightarrow Y,
+\]
+as well as the path:
+\[
+T \leftarrow A \leftarrow X \rightarrow Y.
+\]
+
+The remaining backdoor paths are blocked by the collider \(X\).
+
+For each ordered pair of distinct variables
+\(Z_1,Z_2 \in \mathcal{Z}\), there is a path:
+\[
+T \leftarrow Z_1 \rightarrow X \leftarrow Z_2 \rightarrow Y,
+\qquad Z_1 \neq Z_2.
+\]
+There are twelve such paths. Conditioning on Topic, or on one
+of its descendants, can open these paths.
