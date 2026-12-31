@@ -109,6 +109,8 @@ How do we identify the variables we need to safely assume that the assignment of
 DAGs are helpful tolls that make us understand which variables we need to include (or exclude) from our study. They clarify the causal relations between variables and suggest what to include in a study in order to reach randomisation. "A complete DAG will have all direct causal effects among the variables in the graph as well as all common causes of any pair of variables in the graph" (\cite[p 98, Chapter 3]{cunninghamCausalInferenceMixtape2021}). A DAG is a graph that represents causal connections among variables thtough arrows. A correctly specified DAG we can identify confounders, colliders and backdoor paths. Confounders are variables that prevent the data from having the correct level of randomisation. Since they have an effect on treatment and outcome at the same time, we need to idenitfy all confounder if we wish to identify the correct ATE (or better, the SDO). Colliders are variables that are affected by the treatment and the outcome. Introducing this variables in our analysis woud bias it. Thus it is important to identify these variables in order to exclude them.
 
 \textbf{5- assumptions}
+\textbf{6- togliere seniority}
+
 
 Our research design is the following:
 \begin{figure}[htbp]
@@ -119,58 +121,138 @@ Our research design is the following:
     Add figure notes here.
 \end{figure}
 
-Since we would like to study the effect of accountability on linguist complexity, our focus lies on the black arrow that goes from accountability to linguistic complexity. We expect that a change in accountability would produce a change in linguistc complexity, \textit{ceteris paribus}.
-This path is not direct and it is mediated by several other variables. Two paths are of particular interest: the first one intercepts the variable television, the second one intercepts the veriable electoral incentives.
+Since our interest is understandig the effect of the the television broadcasting on linguist complexity, our focus lies on the blue arrows that go from visibility to accountability to linguistic complexity. Where visibility represents the introduction of telvision broadcasting, but also the editing of the broadcasting \textbf{CITATION FROM LITERATURE} and in general the visibility that single parliamentary intervention has \textbf{CITATION FROM LITERATURE and (\textbf{this what ash and de gennaro prove in the american congress, for instance} (\cite{gennaroCSPANEffectTelevised2026}))}. Since we cannot directly measure accountability, the arrow from visibility to accountablity to linguistc complexity is the causal effect we are intereste into. If we \textbf{assume} that there is no direct path from visibility to linguistic complexity, we can reasonably expect that, \textit{ceteris paribus}, a change in visibility would produce a change in accountability that would in turn produce a change in linguistc complexity.
+This path is not direct and it is mediated by several other variables. Two paths are of particular interest: the first one goes from visibility to accountability to linguistic complexity. The second one goes from being a member of the House of Commons (Being a Common) to accountability to linguistic complexity. We expect introduction of television broadcasting to induce a change in linguistic complexity through the increase in accountability.
 
-We expect accountability to induce a change in linguistic complexity through the introduction of television broadcasting. However, accountability also affects linguistc complexity through electoral incentives. In fact, we expect that members of the House of Commons would be subject to a stricter control from the electorate compared to members of the House of Lords, because they were elected and represent the "will" of the people. Since our interest is understandig the effect of the the television broadcasting, the variable television is our treatment, and the arrow from television to linguistc complexity is the causal effect we are intereste into. Our analysis would be biased in case we did not consider the effect of these electoral incentives: since control from the electorate is higher for speeches from elected members, we expect members of the House of Commons to reduce linguistic complexity more than members of the House of Lords (\textbf{this what ash and de gennaro prove in the american congress, for instance}). If this is the case, then our potential outcomes are not randomly assigned to the treatment, but depend on it. In order to respect the Conditional Independence Assumption, and thus have randomised data, we need to condition for the electoral incentives variable.
+Generally speaking, we could assume that the path from accountability to linguistic complexity holds: meaning that Members of the House of Commons are accountable to the public and tend to reduce linguistic complexity to increase audiance and convey their messages with more efficacy. I believe that there is a simple way to test this assumption. In fact, Members of the House of Commons and Members of the House of Lords are subject to different levels of accountability and electoral review. If there is no change in linguistic complexity between Members of the two houses, then we can conclude thet the path between accountability and linguistic complexity does not hold. This test works under two assumptions:
+- Members of the two houses are subject to different levels of accountability.
+- The only path that connects Being a Common to Linguistic Complexity passes through accountability.
 
-\subsubsection{Backdoor paths}
+The first assumption seem pretty weak, and it is seems reasonable to assume the incentive to be reelected has more appeal on elected members than on hereditary members. The second assumption is stronger and sufferes of what we call \textbf{Ometted Variable Bias}. In fact, we can extend the model and imagine more paths. For instance we may introduce education as a source of connection between Being a Common and Linguistic Complexity: we can imagine that Members of the House of Lords are more educated than Members of the House of Commons, and that this difference explains (in concurrence with accountability) the differnce in linguistic complexity.
 
-Let \(T\) denote Television, \(Y\) Linguistic Complexity,
-\(X\) Topic, \(A\) Accountability, \(E\) Electoral Incentives,
-and \(S\) Seniority. Let
-\[
-\mathcal{Z}
-=
-\{\text{Opposition},\text{Cabinet},\text{Gender},\text{Party}\}.
-\]
+If the assumptions hold and the path described in the graph represent a causal connection, then our the treatment is randomly assigned to the potential outcome and does not depend on it only in case we condition for the variable Being a Common. In order to respect the Conditional Independence Assumption, and thus have randomised data, we need to condition for the variable Being a Common.
 
-The following backdoor paths are open in the absence of conditioning.
-For each \(Z \in \mathcal{Z}\), there are three paths:
+\subsection{Total causal effect of visibility}
+
+The estimand of interest is the total causal effect of Visibility
+on Linguistic Complexity. Define:
 \[
 \begin{aligned}
-T &\leftarrow Z \rightarrow Y,\\
-T &\leftarrow Z \rightarrow X \rightarrow Y,\\
-T &\leftarrow Z \rightarrow X \rightarrow A \rightarrow E \rightarrow Y.
+V &= \text{Visibility},\\
+Y &= \text{Linguistic Complexity},\\
+A &= \text{Accountability},\\
+B &= \text{Being a Common},\\
+P &= \text{Party},\\
+O &= \text{Opposition},\\
+C &= \text{Cabinet},\\
+G &= \text{Gender}.
 \end{aligned}
 \]
-These represent twelve paths in total.
 
-There is also one path through Seniority:
+According to the DAG, the causal effect of Visibility operates
+through Accountability:
 \[
-T \leftarrow S \rightarrow Y,
+V \rightarrow A \rightarrow Y.
 \]
-and one through Accountability and Electoral Incentives:
+To estimate the total effect, this causal pathway must remain open.
+Therefore, Accountability should not be included in the adjustment set.
+
+\subsection{All backdoor paths}
+
+A backdoor path from Visibility to Linguistic Complexity is a path
+whose first edge points into Visibility. The DAG contains exactly
+five such paths:
 \[
-T \leftarrow A \rightarrow E \rightarrow Y.
+\begin{aligned}
+(1)\quad & V \leftarrow P \rightarrow Y,\\
+(2)\quad & V \leftarrow O \rightarrow Y,\\
+(3)\quad & V \leftarrow C \rightarrow Y,\\
+(4)\quad & V \leftarrow G \rightarrow Y,\\
+(5)\quad & V \leftarrow B \rightarrow A \rightarrow Y.
+\end{aligned}
 \]
 
-Finally, for each \(Z \in \mathcal{Z}\), there is a path:
+All five backdoor paths are open without adjustment, since none
+contains a collider.
+
+\subsection{Adjustment set}
+
+A sufficient adjustment set is:
 \[
-T \leftarrow A \leftarrow X \leftarrow Z \rightarrow Y,
-\]
-as well as the path:
-\[
-T \leftarrow A \leftarrow X \rightarrow Y.
+\boxed{Z=\{P,O,C,G,B\}.}
 \]
 
-The remaining backdoor paths are blocked by the collider \(X\).
-
-For each ordered pair of distinct variables
-\(Z_1,Z_2 \in \mathcal{Z}\), there is a path:
+Conditioning on these variables blocks every backdoor path:
 \[
-T \leftarrow Z_1 \rightarrow X \leftarrow Z_2 \rightarrow Y,
-\qquad Z_1 \neq Z_2.
+\begin{aligned}
+V &\leftarrow \underbrace{P}_{\text{conditioned on}} \rightarrow Y,\\
+V &\leftarrow \underbrace{O}_{\text{conditioned on}} \rightarrow Y,\\
+V &\leftarrow \underbrace{C}_{\text{conditioned on}} \rightarrow Y,\\
+V &\leftarrow \underbrace{G}_{\text{conditioned on}} \rightarrow Y,\\
+V &\leftarrow \underbrace{B}_{\text{conditioned on}}
+  \rightarrow A \rightarrow Y.
+\end{aligned}
 \]
-There are twelve such paths. Conditioning on Topic, or on one
-of its descendants, can open these paths.
+
+Thus, no backdoor path remains open after adjustment for
+Party, Opposition, Cabinet, Gender, and Being a Common.
+The causal pathway remains open:
+\[
+\boxed{V \rightarrow A \rightarrow Y.}
+\]
+
+This adjustment set is also minimal for identifying the total effect
+through the backdoor criterion: removing any variable leaves its
+corresponding backdoor path open. Although conditioning on
+Accountability would block path~(5), it would also block the causal
+pathway of interest.
+
+\subsection{Identification and estimation}
+
+Assuming that the DAG correctly represents the causal structure,
+consistency, and positivity, the total effect is identified by
+backdoor adjustment:
+\[
+\mathbb{E}[Y\mid \operatorname{do}(V=v)]
+=
+\int \mathbb{E}[Y\mid V=v,Z=z]\,dF_Z(z).
+\]
+
+For two visibility levels, \(v_1\) and \(v_0\), the average total
+causal effect is:
+\[
+\tau(v_1,v_0)
+=
+\int
+\left[
+\mathbb{E}[Y\mid V=v_1,Z=z]
+-
+\mathbb{E}[Y\mid V=v_0,Z=z]
+\right]
+\,dF_Z(z).
+\]
+
+Under an additive linear model with a constant visibility effect,
+one possible regression specification is:
+\[
+Y_i
+=
+\alpha
++\beta V_i
++\boldsymbol{\gamma}_P^{\top}\mathbf{P}_i
++\gamma_O O_i
++\gamma_C C_i
++\gamma_G G_i
++\gamma_B B_i
++\varepsilon_i,
+\]
+where \(\mathbf{P}_i\) is a vector of party indicators, with one
+party omitted as the reference category.
+
+If this conditional mean model is correctly specified, \(\beta\)
+identifies the total causal effect of a one-unit increase in
+Visibility:
+\[
+\tau(v_1,v_0)=\beta(v_1-v_0).
+\]
+For binary Visibility, \(\beta=\tau(1,0)\).
